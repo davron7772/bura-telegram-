@@ -501,12 +501,19 @@ function createBot(opts) {
         '🚪 ' + n(p.visits) + ' marta ochildi · 🃏 ' + n(p.rounds) + ' raund · ⏱ ' + p.playH + ' soat oʻyin';
     };
     const since = T.since ? new Date(T.since + 5 * 3600 * 1000).toISOString().slice(0, 10) : '—';
-    const L = [note + '📊 <b>Bura boti statistikasi</b>', '',
+    const V = hub.live ? hub.live() : null;
+    const nowT = new Date(Date.now() + 5 * 3600 * 1000).toISOString().slice(11, 16);
+    const L = [note + '📊 <b>Bura boti statistikasi</b>', ''];
+    if (V) L.push('<b>🟢 Hozir (' + nowT + ')</b>',
+      '👤 ' + n(V.online) + ' kishi ilovada',
+      '🃏 ' + n(V.playing) + ' kishi oʻynayapti · ' + n(V.tables) + ' ta stolda' + (V.groups ? ' (' + n(V.groups) + ' ta guruhda)' : ''),
+      '⏳ ' + n(V.waiting) + ' kishi stolda kutyapti · 👀 ' + n(V.watching) + ' kishi tomosha qilyapti', '');
+    L.push(
       row('Bugun', R.today), '', row('Oxirgi 7 kun', R.week), '', row('Oxirgi 30 kun', R.month), '',
       '<b>Jami</b> (' + since + ' dan)',
       '👤 ' + n(T.players) + ' oʻyinchi · 🚪 ' + n(T.visits) + ' kirish',
       '🃏 ' + n(T.rounds) + ' raund (oʻyinchi hisobida) · ⏱ ' + T.playH + ' soat oʻyin, ' + T.appH + ' soat ilovada', '',
-      '👥 Guruhlar: ' + R.groups + ' ta (7 kunda faol: ' + R.groups7 + ')' + (R.groupsLeft ? ' · chiqarilgan: ' + R.groupsLeft : '')];
+      '👥 Guruhlar: ' + R.groups + ' ta (7 kunda faol: ' + R.groups7 + ')' + (R.groupsLeft ? ' · chiqarilgan: ' + R.groupsLeft : ''));
     const on = R.groupList.filter(function (g) { return g.on; });
     if (on.length) {
       L.push('', '👥 <b>Bot turgan guruhlar</b>');

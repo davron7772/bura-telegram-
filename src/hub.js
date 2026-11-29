@@ -531,6 +531,24 @@ class Hub {
   }
 
   // Zalda koʻrinadigan stollar: odami bor yoki yangi ochilgan stollar
+  // Hozirgi faollik (egasi uchun /statistika)
+  live() {
+    const online = new Set(), playing = new Set(), waiting = new Set(), watching = new Set(), chats = new Set();
+    let tables = 0;
+    for (const c of this.clients) if (c.user && c.user.id != null) online.add(String(c.user.id));
+    for (const r of this.rooms.values()) {
+      let here = 0;
+      r.seats.forEach(function (s) {
+        if (!s || s.bot || !r.isOnline(s.id)) return;
+        here++;
+        (r.phase === 'lobby' ? waiting : playing).add(String(s.id));
+      });
+      r.spectators.forEach(function (u, id) { if (r.isOnline(id)) watching.add(String(id)); });
+      if (here && r.phase !== 'lobby') { tables++; if (r.chatId) chats.add(String(r.chatId)); }
+    }
+    return { online: online.size, playing: playing.size, waiting: waiting.size, watching: watching.size, tables: tables, groups: chats.size };
+  }
+
   hallTables(g) {
     const now = Date.now();
     const list = [];
