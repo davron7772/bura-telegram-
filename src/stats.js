@@ -278,6 +278,7 @@ P.round = function (who, o) {
   u.xp += o.vsBot ? 0.5 : 1;          // faqat botlarga qarshi raund — yarim tajriba
   if (o.draw) u.draws++;
   else if (o.won) u.wins++;
+  if (o.matchLost) u.mLost = (u.mLost || 0) + 1; // 14 gacha boʻlgan partiya yutqazildi
   u.points += o.points || 0;
   u.fair += 120 / (o.n || 4); // oʻrtacha ulush (4 kishida 30, 2 kishida 60)
   if (this.ref) this.ref.round(u, o);
@@ -306,8 +307,8 @@ function xpOf(u) {
   const r = u.xp != null ? u.xp : (u.rounds || 0);
   return Math.round(150 * Math.log(1 + r / 10));
 }
-// Har bir yutqazilgan raund uchun −1 ball (durang hisoblanmaydi)
-function lossOf(u) { return Math.max(0, (u.rounds || 0) - (u.wins || 0) - (u.draws || 0)); }
+// Magʻlubiyat: har bir yutqazilgan partiya (14 gacha) uchun −0,5 ball
+function lossOf(u) { return (u.mLost || 0) * 0.5; }
 function ratingOf(u) { return Math.round(skillOf(u) * 10) + xpOf(u) - lossOf(u); }
 
 function effOf(u) {

@@ -547,7 +547,7 @@ P.fixHost = function () {
         if (!s || s.bot) continue;
         this.stats.round(s, { won: E.teamOf(k) === r.team, draw: draw, points: E.seatPoints(this.game, k), n: this.size,
           vsBot: vsBot(k), vsHuman: !vsBot(k), ids: ids, chatId: this.groupKey ? this.chatId : null,
-          rtype: r.type, award: E.teamOf(k) === r.team || draw ? 0 : base, aceSeat: aces ? r.seat === k : false });
+          rtype: r.type, award: E.teamOf(k) === r.team || draw ? 0 : base, aceSeat: aces ? r.seat === k : false, matchLost: matchLoser >= 0 && E.teamOf(k) === matchLoser });
       }
     }
     this.phase = 'roundEnd';

@@ -1404,7 +1404,7 @@
   // Oʻyinchilar samaradorligi (server tahlili)
   function statsHTML() {
     const d = S.stats;
-    let h = '<h2>Oʻyinchilar reytingi</h2><p class="sub">Reyting = mahorat × 10 + tajriba − magʻlubiyatlar. Mahorat — toʻgʻri yurishlar (50%), yutish (30%) va olingan ochko (20%); kam oʻynaganlarda u oʻrtacha darajaga yaqin turadi. Tajriba — har oʻynalgan raund uchun ball (botlarga qarshi — yarmi). Har bir yutqazilgan raund uchun −1 ball.</p>';
+    let h = '<h2>Oʻyinchilar reytingi</h2><p class="sub">Reyting = mahorat × 10 + tajriba − magʻlubiyatlar. Mahorat — toʻgʻri yurishlar (50%), yutish (30%) va olingan ochko (20%); kam oʻynaganlarda u oʻrtacha darajaga yaqin turadi. Tajriba — har oʻynalgan raund uchun ball (botlarga qarshi — yarmi). Har bir yutqazilgan partiya (14 ochkogacha) uchun −0,5 ball.</p>';
     if (!d) return h + '<p class="status">Yuklanmoqda…</p>';
     const T = d.total;
     if (T && T.players) {
@@ -1422,13 +1422,13 @@
       return '<li class="eff-row' + (d.me && d.me.id === u.id ? ' me' : '') + (u.ranked ? '' : ' new') + '">' +
         '<span class="eff-n">' + (u.ranked ? i + 1 : '·') + '</span>' +
         '<span class="eff-who"><b>' + esc(u.name) + (d.me && d.me.id === u.id ? ' <i>(siz)</i>' : '') + '</b>' +
-        '<small>' + 'mahorat ' + sk + '% · tajriba +' + (u.xp || 0) + (u.loss ? ' · magʻlubiyat −' + u.loss : '') + ' · ' + u.rounds + ' raund</small>' +
+        '<small>' + 'mahorat ' + sk + '% · tajriba +' + (u.xp || 0) + (u.loss ? ' · magʻlubiyat −' + String(u.loss).replace('.', ',') : '') + ' · ' + u.rounds + ' raund</small>' +
         '<small>' + 'toʻgʻri yurish ' + u.acc + '% · yutish ' + u.win + '% · oʻrtacha ' + u.avg + ' ochko</small>' +
         (u.visits ? '<small>' + u.visits + ' marta kirgan · ' + u.days + ' kun · ' + u.playH + ' soat oʻynagan</small>' : '') +
         '<span class="eff-bar"><span class="' + lvl + '" style="width:' + sk + '%"></span></span></span>' +
-        '<span class="eff-p ' + lvl + '">' + (u.ranked ? (u.rating != null ? u.rating + '<small>ball</small>' : u.eff + '%') : '—') + '</span></li>';
+        '<span class="eff-p ' + lvl + '">' + (u.ranked ? (u.rating != null ? String(u.rating).replace('.', ',') + '<small>ball</small>' : u.eff + '%') : '—') + '</span></li>';
     };
-    if (d.me) h += '<div class="eff-me"><span>Sizning reytingingiz</span><b>' + (d.me.ranked ? (d.me.rating != null ? d.me.rating + ' ball' : d.me.eff + '%') : '—') + '</b>' +
+    if (d.me) h += '<div class="eff-me"><span>Sizning reytingingiz</span><b>' + (d.me.ranked ? (d.me.rating != null ? String(d.me.rating).replace('.', ',') + ' ball' : d.me.eff + '%') : '—') + '</b>' +
       (d.me.ranked ? '' : '<small>Reytingga kirish uchun kamida ' + d.min + ' raund oʻynang</small>') + '</div>';
     if (!d.list.length) return h + '<p class="status">Hali statistika yoʻq — bir necha raund oʻynang.</p>';
     let n = 0;
