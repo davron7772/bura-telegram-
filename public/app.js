@@ -524,9 +524,19 @@
     syncBackButton();
     if (S.conn !== 'open' && !DEMO && S.screen !== 'loading') html += '<div class="conn">Aloqa uzildi. Qayta ulanmoqda…</div>';
     html += sheetHTML();
+    // Oʻzgarish boʻlmasa qayta chizmaymiz — aylantirish (scroll) toʻxtab qolmasin
+    const inGame = S.room && S.room.phase !== 'lobby' && S.screen !== 'hall';
+    if (!inGame && html === app.__h) { afterRender(); return; }
+    // Qayta chizishdan oldin roʻyxatlar qayergacha surilganini eslab qolamiz
+    const keep = [], sk = (S.screen || '') + '|' + (S.room ? S.room.phase : '') + '|' + (S.sheet ? S.sheet.type : '');
+    SCROLLERS.forEach(function (sel) { const el = app.querySelector(sel); if (el && el.scrollTop > 0) keep.push([sel, el.scrollTop]); });
+    app.__h = html;
     app.innerHTML = html;
+    if (sk === S.scrollKey) keep.forEach(function (k) { const el = app.querySelector(k[0]); if (el) el.scrollTop = k[1]; });
+    S.scrollKey = sk;
     afterRender();
   }
+  const SCROLLERS = ['.hall', '.lobby', '.sheet', '.invlist'];
 
   function afterRender() {
     app.querySelectorAll('[data-key]').forEach(function (el) { S.seenSlots.add(el.getAttribute('data-key')); });
