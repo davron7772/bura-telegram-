@@ -964,11 +964,52 @@ button.hs:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-r
   80% { transform: scale(1.1) translateY(14px); opacity: .95; } 100% { transform: scale(1.1) translateY(30px); opacity: 0; } }
 
 /* ---------- Yangi yil bezagi (xmas.js) ---------- */
+.xm-fw { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 14; pointer-events: none; }
 .xm-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 15; pointer-events: none; }
-.xm-garland { position: fixed; left: 0; right: 0; top: 0; height: 26px; z-index: 16; pointer-events: none; }
+.xm-garland { position: fixed; left: 0; right: 0; top: 0; z-index: 16; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
 .xm-garland svg { position: absolute; left: 0; top: 0; overflow: visible; }
-.xm-garland i { position: absolute; width: 5px; height: 7px; margin: -1px 0 0 -2.5px; border-radius: 45% 45% 50% 50%; background: var(--c);
-  box-shadow: 0 0 6px 1px var(--c); animation: xm-tw 3.2s ease-in-out infinite; }
-.xm-garland i::before { content: ''; position: absolute; left: 1px; top: -2px; width: 3px; height: 2.5px; border-radius: 1px; background: #4a4f45; }
-@keyframes xm-tw { 0%, 100% { opacity: 1; } 50% { opacity: .35; box-shadow: 0 0 2px 0 var(--c); } }
-@media (prefers-reduced-motion: reduce) { .xm-garland i { animation: none; } }
+.xm-garland i { position: absolute; width: 5px; height: 7px; margin: -2px 0 0 -2.5px; border-radius: 45% 45% 50% 50%; background: var(--c);
+  box-shadow: 0 0 7px 1px var(--c); animation: xm-tw 3.4s ease-in-out infinite; }
+.xm-garland i::before { content: ''; position: absolute; left: 1px; top: -2px; width: 3px; height: 2.5px; border-radius: 1px; background: #3d4a38; }
+.xm-bb { animation: xm-swing 4s ease-in-out infinite; }
+@keyframes xm-tw { 0%, 100% { opacity: 1; } 50% { opacity: .3; box-shadow: 0 0 2px 0 var(--c); } }
+@keyframes xm-swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+/* Qorbobo qalpogʻi — barcha avatarlarda */
+.xm-on .ava::before { content: ''; position: absolute; z-index: 3; pointer-events: none;
+  width: 78%; height: 70%; right: -26%; top: -44%; transform: rotate(16deg);
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2058%22%3E%3Cpath%20d%3D%22M8%2044%20C13%2025%2025%209%2044%206%20C51%205%2057%209%2057%2016%20C50%2014%2044%2019%2042%2027%20L54%2042%20Z%22%20fill%3D%22%23d42a3a%22/%3E%3Cpath%20d%3D%22M30%2042%20C34%2028%2038%2018%2047%2013%20C44%2020%2043%2030%2054%2042%20Z%22%20fill%3D%22%23a9182a%22/%3E%3Cpath%20d%3D%22M4%2041%20Q31%2033%2060%2037%20Q63%2045%2059%2050%20Q31%2045%206%2052%20Q0%2047%204%2041Z%22%20fill%3D%22%23fbf7f0%22/%3E%3Cpath%20d%3D%22M6%2049%20Q31%2043%2059%2047%22%20stroke%3D%22%23ddd5c8%22%20stroke-width%3D%222%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2215%22%20r%3D%226.5%22%20fill%3D%22%23fbf7f0%22/%3E%3Ccircle%20cx%3D%2254%22%20cy%3D%2213%22%20r%3D%222.2%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35)); }
+.xm-on .ava.ghost::before { display: none; }
+
+/* Zal: Yangi yilgacha qolgan vaqt */
+.xm-on .hall-top { margin-top: 24px; }
+.xm-banner { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; width: 100%;
+  margin: 4px 0 14px; padding: 12px 16px 12px 12px; border: 1px solid rgba(255, 216, 107, .35); border-radius: 18px; cursor: pointer;
+  text-align: left; color: #fff4d6; font: inherit;
+  background: radial-gradient(120% 140% at 85% 0%, #2c4a8a 0%, #172a57 45%, #0d1734 100%);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.xm-banner:active { transform: scale(.985); }
+.xm-tree { width: 50px; height: 64px; flex: none; filter: drop-shadow(0 0 10px rgba(255, 216, 107, .25)); }
+.xm-tree .b1, .xm-tree .b2, .xm-tree .b3 { animation: xm-tw 2.6s ease-in-out infinite; }
+.xm-tree .b2 { animation-delay: -.9s; } .xm-tree .b3 { animation-delay: -1.7s; }
+.xm-star { transform-origin: 30px 7px; animation: xm-star 3s ease-in-out infinite; }
+@keyframes xm-star { 0%, 100% { filter: drop-shadow(0 0 2px #ffd86b); transform: scale(1); } 50% { filter: drop-shadow(0 0 7px #ffd86b); transform: scale(1.15); } }
+.xm-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xm-txt small { font: 600 14px/1.2 var(--sans); color: #c9d6ff; letter-spacing: .02em; }
+.xm-cd { font: 800 32px/1.05 var(--serif); letter-spacing: .04em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff3c2, #f0b43c); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 0 18px rgba(240, 180, 60, .25); }
+.xm-wish { font: 700 15px/1.25 var(--serif); color: #ffe7a6; }
+.xm-hint { position: absolute; right: 12px; bottom: 7px; font: 500 11px var(--sans); color: rgba(201, 214, 255, .7); }
+.xm-sp { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(255, 255, 255, .7); animation: xm-tw 2.2s ease-in-out infinite; }
+.xm-sp.s1 { right: 22%; top: 18%; } .xm-sp.s2 { right: 8%; top: 38%; animation-delay: -.7s; }
+.xm-sp.s3 { right: 34%; top: 66%; animation-delay: -1.4s; width: 2px; height: 2px; } .xm-sp.s4 { right: 15%; top: 10%; animation-delay: -1.9s; width: 2px; height: 2px; }
+
+/* Yarim tunda katta sanoq */
+.xm-big { position: fixed; inset: 0; z-index: 30; display: none; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.xm-big.on { display: flex; background: radial-gradient(circle at 50% 50%, rgba(8, 12, 30, .62), rgba(8, 12, 30, 0) 62%); }
+.xm-big b { font: 800 120px/1 var(--serif); color: #ffe08a; text-shadow: 0 0 30px rgba(255, 200, 80, .7), 0 4px 0 #a86f12; animation: xm-pop .9s ease-out both; }
+.xm-big b.yr { font-size: 92px; }
+.xm-big small { margin-top: 10px; font: 700 26px var(--serif); color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .6); animation: xm-pop 1.2s .2s ease-out both; }
+@keyframes xm-pop { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .xm-garland i, .xm-bb, .xm-tree *, .xm-star, .xm-sp { animation: none; } }

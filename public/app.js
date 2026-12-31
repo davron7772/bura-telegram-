@@ -680,6 +680,7 @@
     let html = '<div class="hall"><header class="hall-top"><div><h1>Oʻyin zali</h1><small>' +
       esc(h.title ? h.title + ' · ' : '') + (list.length ? list.length + ' ta stol' : 'hozircha stol yoʻq') + '</small></div>' +
       (inRoom && VC ? '<span class="vbtns">' + spkHTML('') + micHTML('') + '</span>' : '') + langHTML() + linkBtn('rules', 'Qoidalar') + '</header>';
+    if (window.XM) html += window.XM.banner();
     if (!list.length) html += '<p class="hall-empty">Hali hech kim oʻynamayapti. Birinchi stolni oching — boshqalar uni shu yerda koʻrib, qoʻshiladi.</p>';
     else html += '<p class="hall-hint">Istalgan stoldagi boʻsh oʻringa bosing — oʻsha jamoaga oʻtirasiz. Oʻyin ketayotgan stolni kuzatishingiz mumkin.</p>';
     html += '<div class="tables">' + sorted.map(hallCard).join('') + '</div>';
